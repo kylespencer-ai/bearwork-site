@@ -60,6 +60,3 @@ COUNTER.tools.forEach(t => {
 list.insertAdjacentHTML('beforeend', `
   <li><strong>Business work:</strong> days saved by client automations, measured with each client. So far: ${fmt(COUNTER.businessDays)}.</li>`);
 
-// Nav shadow on scroll
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
