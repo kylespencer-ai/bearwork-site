@@ -23,7 +23,7 @@
   --pad:    clamp(1.25rem, 5vw, 3.5rem);
 }
 
-html { scroll-behavior: smooth; }
+/* in-page link scrolling is handled in main.js so its pace can be set */
 
 body {
   background: var(--paper);
