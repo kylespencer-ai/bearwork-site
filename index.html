@@ -3,162 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bearwork — Reclaim your time and margin</title>
-  <meta name="description" content="We decompose messy data and manual processes for established UK businesses. Get visibility, automation, and founder time back." />
+  <title>Bearwork — One million days returned</title>
+  <meta name="description" content="AI should give us time back, not more work. Free tools and guides for busy parents, and a mission to return one million working days to people's lives." />
+  <meta property="og:title" content="One million days returned" />
+  <meta property="og:description" content="AI should give us time back, not more work. Free tools for busy people, and a promise to spend the time on what matters." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23D9572B'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <nav id="nav">
-    <a class="logo" href="#">BEAR<span>WORK</span></a>
+    <a class="logo" href="#">bearwork<span>.</span></a>
     <div class="nav-links">
-      <a href="#how">What we do</a>
-      <a href="#offer">Engage</a>
-      <a class="nav-cta" href="#offer">Book a call</a>
+      <a href="#tools">Free tools</a>
+      <a href="#count">How we count</a>
+      <a class="nav-biz" href="#business">For business</a>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="hero-tag">Data & automation for established UK businesses</p>
-      <h1>We give you back<br>your <em>time</em> and <em>money</em>.</h1>
-      <div class="hero-bottom">
-        <p class="hero-sub">Your data is scattered. Your processes are manual and invisible. They're quietly draining founder time and margin — the exact problem holding the UK back. We fix it.</p>
-        <div class="hero-cta-wrap">
-          <a class="btn-primary" href="#offer">Book a free 30-minute call</a>
-          <a class="hero-scroll" href="#manifesto">Read the thinking ↓</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">The one million days mission</p>
+      <h1>AI was meant to give us time back.<br><em>Let's actually take it.</em></h1>
+      <p class="lede">I'm on a mission to return one million working days to people's lives. Not so you can cram in more work, but so you can be at the school gate, at the dinner table, or just sat still for once.</p>
+
+      <div class="counter" aria-live="polite">
+        <div class="counter-top">
+          <span class="counter-num" id="days-returned">0</span>
+          <span class="counter-of">of 1,000,000 days returned</span>
         </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000000" id="bar"><span id="bar-fill"></span></div>
+        <p class="counter-note">An honest estimate. <a href="#count">Here's how we count it.</a></p>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn" href="#tools">Get the free tools</a>
+        <a class="btn-ghost" href="#why">Why I'm doing this</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- MANIFESTO -->
-  <section class="manifesto" id="manifesto">
-    <div class="manifesto-inner">
-      <p class="manifesto-eyebrow">// why bearwork exists</p>
-      <blockquote class="manifesto-statement">
-        I'm a consultant that wants you to fly on your own.
-      </blockquote>
-      <div class="manifesto-body">
-        <p>Data and processes have become a hidden tax on UK founders. Scattered spreadsheets, manual reporting, and invisible waste that no one has time to fix.</p>
-        <p>I've spent years inside large organisations building the visibility and automation that actually works. Most established businesses never get access to it. That felt wrong.</p>
-        <p class="manifesto-mission">My mission: make operational clarity and automation accessible to every serious UK business.</p>
-      </div>
-      <div class="manifesto-sig">
+  <!-- WHY -->
+  <section class="why" id="why">
+    <div class="wrap narrow">
+      <p class="kicker">Why</p>
+      <h2>We've never had more time-saving technology. So why is everyone busier than ever?</h2>
+      <p>Every new tool promises to free up hours. And every time, the hours quietly get eaten by more email, more meetings, more admin. The time is saved, then spent before we ever see it.</p>
+      <p>Meanwhile our kids are getting the leftovers: the distracted half-hour at the end of the day, the "in a minute", the phone at the dinner table.</p>
+      <p>AI is the biggest time-saver yet. I think this is our chance to do it differently: to save the time <em>and</em> decide on purpose what we spend it on.</p>
+      <div class="sig">
         <strong>Kyle Spencer</strong>
-        <span>Founder, Bearwork</span>
+        <span>Founder of Bearwork, parent, recovering busy person</span>
       </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Reclaim founder time <span class="dot">·</span></span>
-      <span>Stop hidden waste <span class="dot">·</span></span>
-      <span>UK productivity <span class="dot">·</span></span>
-      <span>Process automation <span class="dot">·</span></span>
-      <span>Professional services <span class="dot">·</span></span>
-      <span>One clear system <span class="dot">·</span></span>
-      <span>Reclaim founder time <span class="dot">·</span></span>
-      <span>Stop hidden waste <span class="dot">·</span></span>
-    </div>
-  </div>
+  <!-- TOOLS -->
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <p class="kicker">Free tools</p>
+      <h2>Small tools that hand you back real time.</h2>
+      <p class="section-intro">Everything here is free. No sign-up, no newsletter, no catch. Each tool tells you roughly how much time it saves, so you know if it's worth the five minutes to set up.</p>
 
-  <!-- PROBLEM -->
-  <section class="problem">
-    <div class="problem-inner">
-      <div class="problem-left">
-        <p class="eyebrow reveal">The problem</p>
-        <h2 class="reveal">You built something real.<br>But it's still running blind.</h2>
-      </div>
-      <div class="problem-right">
-        <p class="reveal">Data everywhere. Manual processes sucking hours every week. Reports you can't trust. Founders and teams buried in admin instead of serving customers and growing.</p>
-        <p class="reveal">This invisible drag is one of the biggest reasons UK small and medium businesses struggle with productivity and scale.</p>
-        <p class="reveal closing-line">We make it stop.</p>
+      <div class="tool-grid">
+        <article class="tool">
+          <div class="tool-head">
+            <span class="tag">Claude skill</span>
+            <span class="tag tag-soon">Coming soon</span>
+          </div>
+          <h3>Inbox sort</h3>
+          <p>Lets Claude go through your email for you: sorts what matters, files the marketing, and flags the school notices you actually need to act on.</p>
+          <dl class="saves">
+            <div><dt>Saves about</dt><dd>15 min a day</dd></div>
+            <div><dt>That's roughly</dt><dd>7 days a year</dd></div>
+          </dl>
+          <span class="btn btn-disabled" aria-disabled="true">Download (coming soon)</span>
+        </article>
+
+        <article class="tool tool-placeholder">
+          <div class="tool-head"><span class="tag">Guide</span></div>
+          <h3>Getting started with AI at home</h3>
+          <p>A plain-English walkthrough for people who've never set up an AI assistant. No jargon, no hype.</p>
+          <span class="tool-later">In the works</span>
+        </article>
+
+        <article class="tool tool-placeholder">
+          <div class="tool-head"><span class="tag">Your idea</span></div>
+          <h3>What eats your week?</h3>
+          <p>Tell me the boring job that steals your evenings. The most common ones become the next free tools.</p>
+          <a class="tool-link" href="mailto:hello@bearwork.co.uk?subject=A%20job%20that%20eats%20my%20week">Tell me →</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- HOW WE WORK -->
-  <section class="how" id="how">
-    <div class="how-top">
-      <div class="how-left">
-        <p class="eyebrow reveal">// what we do</p>
-        <h2 class="reveal">We decompose the mess.<br>We automate the waste.<br><em>You get time and margin back.</em></h2>
-      </div>
-      <p class="how-intro reveal">We connect your scattered data, surface the truth, eliminate soul-crushing manual work, and build systems your team can actually own.</p>
+  <!-- SPEND IT -->
+  <section class="spend">
+    <div class="wrap">
+      <p class="kicker">The other half of the deal</p>
+      <h2>Saving the time is the easy part. Spending it well is the point.</h2>
+      <p class="section-intro">If a tool gives you back fifteen minutes, don't let your inbox have them. A few ideas:</p>
+      <ul class="spend-list">
+        <li><span>15 min</span>Read one more bedtime story, properly</li>
+        <li><span>30 min</span>Walk them to school instead of the drop-and-dash</li>
+        <li><span>1 hour</span>Cook dinner together, phones in another room</li>
+        <li><span>1 day</span>Take the Friday off. Nobody will remember the emails.</li>
+      </ul>
     </div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-num">01</div>
-        <div class="timeline-label">Month one</div>
-        <h4>One trustworthy view of your business</h4>
-        <p>Live operational dashboard. All key data sources connected and accurate. No more guessing.</p>
+  </section>
+
+  <!-- COUNT -->
+  <section class="count" id="count">
+    <div class="wrap narrow">
+      <p class="kicker">How we count</p>
+      <h2>A million days is a big claim. Here's the maths.</h2>
+      <p>A "day" is an 8-hour working day. We can't watch how you use the tools (and wouldn't want to), so the counter is an estimate built from downloads and some cautious assumptions:</p>
+      <div class="formula">
+        <p><strong>Days returned</strong> = downloads × minutes saved a day × working days used ÷ 480</p>
       </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-num">02</div>
-        <div class="timeline-label">Month three</div>
-        <h4>Manual processes automated</h4>
-        <p>Highest-cost bottlenecks eliminated. Reports, reconciliations, workflows — running themselves.</p>
+      <ul class="assumptions" id="assumptions"></ul>
+      <p>That's deliberately conservative. If the assumptions turn out to be wrong, I'll change them here and say so.</p>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="business" id="business">
+    <div class="wrap biz-inner">
+      <div>
+        <p class="kicker">For business</p>
+        <h2>The same idea, at work.</h2>
       </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-num">03</div>
-        <div class="timeline-label">Month six</div>
-        <h4>You own it completely</h4>
-        <p>Systems that run independently. Your team confident. Built to last without us.</p>
+      <div>
+        <p>Plenty of businesses lose days every week to scattered spreadsheets, manual reports and admin nobody has time to fix. I build the dashboards and automations that give those days back, and then hand them over so your team owns them.</p>
+        <p>Every engagement counts towards the million.</p>
+        <a class="btn" href="mailto:hello@bearwork.co.uk?subject=Bearwork%20for%20business">Get in touch</a>
       </div>
     </div>
   </section>
 
-  <!-- WHO -->
-  <section class="who">
-    <div class="who-inner">
-      <div class="who-left">
-        <p class="eyebrow reveal">Who we work with</p>
-        <h2 class="reveal">Established UK businesses ready to stop flying blind.</h2>
-      </div>
-      <div class="who-right">
-        <p class="reveal">Professional services (consultancies, accountancies, recruiters) where margin and utilisation hide in spreadsheets.</p>
-        <p class="reveal">Ten- and twenty-year-old businesses running on legacy processes that no longer scale.</p>
-        <p class="reveal">Engineering & tech firms drowning in data but making few decisions from it.</p>
-        <p class="reveal who-anchor"><strong>You didn't build this to stay stuck in admin. We fix that.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFER -->
-  <section class="offer" id="offer">
-    <div class="offer-inner">
-      <p class="eyebrow reveal">// engage</p>
-      <h2 class="reveal">One engagement.<br>One clear price.<br>Real results.</h2>
-      <div class="offer-card reveal">
-        <div class="offer-price-block">
-          <div class="offer-price"><sup>£</sup>750</div>
-          <div class="offer-period">per month</div>
-        </div>
-        <div class="offer-details">
-          <ul>
-            <li>Custom operational dashboard built for your business</li>
-            <li>All data sources connected + automated</li>
-            <li>Monthly reviews, iteration, and knowledge transfer</li>
-            <li>3-month minimum, then cancel anytime</li>
-          </ul>
-          <a class="btn-primary" href="mailto:hello@bearwork.co.uk">Book a free 30-minute call</a>
-          <p class="offer-note">No pitch decks. No endless retainers. Just a direct conversation about whether this is the right fit.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer>
-    <a class="logo" href="#">BEAR<span>WORK</span></a>
-    <p>© 2026 Bearwork &nbsp;·&nbsp; <a href="mailto:hello@bearwork.co.uk">hello@bearwork.co.uk</a></p>
+    <a class="logo" href="#">bearwork<span>.</span></a>
+    <p>© 2026 Bearwork · <a href="mailto:hello@bearwork.co.uk">hello@bearwork.co.uk</a></p>
   </footer>
 
   <script src="main.js"></script>
