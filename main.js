@@ -94,7 +94,7 @@ document.addEventListener('click', e => {
   if (reduceMotionScroll.matches || Math.abs(distance) < 2) { finish(); return; }
 
   // Start where we were, visually, then slide to the new position.
-  const duration = Math.min(1400, Math.max(800, Math.abs(distance) * 0.4));
+  const duration = Math.min(2000, Math.max(1200, Math.abs(distance) * 0.6));
   gliding = true;
   page.style.willChange = 'transform';
   page.style.transition = 'none';
