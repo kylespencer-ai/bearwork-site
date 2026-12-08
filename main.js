@@ -60,6 +60,58 @@ COUNTER.tools.forEach(t => {
 list.insertAdjacentHTML('beforeend', `
   <li><strong>Business work:</strong> days saved by client automations, measured with each client. So far: ${fmt(COUNTER.businessDays)}.</li>`);
 
-// Nav shadow on scroll
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+// Gentler scrolling for in-page links. The browser's built-in smooth
+// scroll can't be slowed down, and moving the page frame by frame in
+// script judders on phones. So we jump to the section instantly, then
+// glide the page into place with a CSS transform, which the phone's
+// graphics hardware animates smoothly.
+const reduceMotionScroll = window.matchMedia('(prefers-reduced-motion: reduce)');
+let gliding = false;
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = link.getAttribute('href').slice(1);
+  const target = id ? document.getElementById(id) : document.body;
+  if (!target || gliding) return;
+  e.preventDefault();
+
+  const page = document.body;
+  const startY = window.scrollY;
+  const endY = Math.round(Math.min(
+    target.getBoundingClientRect().top + startY,
+    document.documentElement.scrollHeight - window.innerHeight
+  ));
+  const distance = endY - startY;
+  const finish = () => {
+    history.pushState(null, '', '#' + id);
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  };
+
+  window.scrollTo(0, endY);
+  if (reduceMotionScroll.matches || Math.abs(distance) < 2) { finish(); return; }
+
+  // Start where we were, visually, then slide to the new position.
+  const duration = Math.min(2000, Math.max(1200, Math.abs(distance) * 0.6));
+  gliding = true;
+  page.style.willChange = 'transform';
+  page.style.transition = 'none';
+  page.style.transform = `translate3d(0, ${distance}px, 0)`;
+  page.getBoundingClientRect(); // commit the starting position
+  page.style.transition = `transform ${duration}ms cubic-bezier(.65, 0, .35, 1)`;
+  page.style.transform = 'translate3d(0, 0, 0)';
+
+  const done = () => {
+    page.style.transition = page.style.transform = page.style.willChange = '';
+    gliding = false;
+    finish();
+  };
+  page.addEventListener('transitionend', function end(ev) {
+    if (ev.target !== page) return;
+    page.removeEventListener('transitionend', end);
+    done();
+  });
+  setTimeout(() => { if (gliding) done(); }, duration + 200); // safety net
+});
