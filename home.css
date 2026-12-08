@@ -1,8 +1,8 @@
 /* ============================================================
    BEARWORK homepage
    The family wall planner: ballpoint ink, red pen, felt-tip
-   green, one highlighter. Atkinson Hyperlegible Next for
-   reading tired at 9pm; Kalam only for handwriting.
+   green, one highlighter. Lexend for reading
+   tired at 9pm; Kalam only for handwriting.
    (The setup guide still uses styles.css.)
    ============================================================ */
 
@@ -16,7 +16,7 @@
   --green:  #1E6E4E;   /* felt tip: what you do instead */
   --hl:     #FFE14D;   /* highlighter, used once */
   --rule:   #DCE3EC;   /* planner lines */
-  --sans:   'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --sans:   'Lexend', system-ui, sans-serif;
   --hand:   'Kalam', 'Comic Sans MS', cursive;
   --max:    1120px;
   --prose:  64ch;
@@ -29,8 +29,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,15 +42,15 @@ a:hover { color: var(--ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Type scale (1.25 ratio, 18px base) ---------- */
-h1 { font-size: clamp(2.4rem, 5.6vw, 4.1rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; max-width: 17ch; text-wrap: balance; }
-h2 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; margin-bottom: 1.25rem; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.1rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; max-width: 17ch; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; margin-bottom: 1.25rem; }
 h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
 p { max-width: var(--prose); }
 p + p { margin-top: 1em; }
 
 /* ---------- Nav ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
-.logo { font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.logo { font-weight: 700; font-size: 1.3rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
 .top nav { display: flex; gap: 1.75rem; }
 .top nav a { color: var(--soft); text-decoration: none; font-size: 1rem; }
 .top nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -75,7 +75,7 @@ p + p { margin-top: 1em; }
 .planner-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   padding: .9rem 1.25rem; border-bottom: 1.5px solid var(--rule);
-  font-weight: 700;
+  font-weight: 700; flex-wrap: wrap; row-gap: .1rem;
 }
 .planner-head span { font-weight: 400; color: var(--soft); font-size: .95rem; }
 .week { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -85,16 +85,14 @@ p + p { margin-top: 1em; }
   border-left: 1.5px solid var(--rule);
 }
 .day:first-child { border-left: 0; }
-.day-name { display: block; font-weight: 800; margin-bottom: .2rem; }
+.day-name { display: block; font-weight: 700; margin-bottom: .2rem; }
 .time { display: block; font-size: .9rem; color: var(--soft); margin-bottom: 1rem; }
 .was {
-  display: inline; position: relative; text-decoration: none; color: var(--soft);
-  font-size: 1rem; line-height: 2.2rem;
-}
-.was::after {
-  content: ''; position: absolute; left: -2px; right: -2px; top: 52%;
-  height: 2.5px; background: var(--red); border-radius: 2px;
-  transform: rotate(-2deg); transform-origin: left center;
+  text-decoration: none; color: var(--soft); font-size: 1rem; line-height: 1.7;
+  /* red pen line drawn as a background so it follows the text across lines */
+  background: linear-gradient(var(--red), var(--red)) no-repeat 0 58% / 100% 2.5px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 2px;
 }
 .now {
   display: block; margin-top: .4rem;
@@ -105,21 +103,21 @@ p + p { margin-top: 1em; }
 
 /* One orchestrated moment: the pen crosses out, then the new plan is written in */
 @media (prefers-reduced-motion: no-preference) {
-  .was::after { animation: strike .45s cubic-bezier(.6,0,.3,1) both; }
+  .was { animation: strike .45s cubic-bezier(.6,0,.3,1) both; }
   .now { animation: write .5s ease-out both; }
-  .day:nth-child(1) .was::after { animation-delay: .5s; }  .day:nth-child(1) .now { animation-delay: .85s; }
-  .day:nth-child(2) .was::after { animation-delay: .8s; }  .day:nth-child(2) .now { animation-delay: 1.15s; }
-  .day:nth-child(3) .was::after { animation-delay: 1.1s; } .day:nth-child(3) .now { animation-delay: 1.45s; }
-  .day:nth-child(4) .was::after { animation-delay: 1.4s; } .day:nth-child(4) .now { animation-delay: 1.75s; }
-  .day:nth-child(5) .was::after { animation-delay: 1.7s; } .day:nth-child(5) .now { animation-delay: 2.05s; }
+  .day:nth-child(1) .was { animation-delay: .5s; }  .day:nth-child(1) .now { animation-delay: .85s; }
+  .day:nth-child(2) .was { animation-delay: .8s; }  .day:nth-child(2) .now { animation-delay: 1.15s; }
+  .day:nth-child(3) .was { animation-delay: 1.1s; } .day:nth-child(3) .now { animation-delay: 1.45s; }
+  .day:nth-child(4) .was { animation-delay: 1.4s; } .day:nth-child(4) .now { animation-delay: 1.75s; }
+  .day:nth-child(5) .was { animation-delay: 1.7s; } .day:nth-child(5) .now { animation-delay: 2.05s; }
 }
-@keyframes strike { from { transform: rotate(-2deg) scaleX(0); } to { transform: rotate(-2deg) scaleX(1); } }
+@keyframes strike { from { background-size: 0% 2.5px; } to { background-size: 100% 2.5px; } }
 @keyframes write  { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 
 /* Counter: a plain sentence under the planner, not a dashboard */
 .tally { margin-top: 1.5rem; display: grid; gap: .75rem; max-width: 46rem; }
 .tally p { font-size: 1.1rem; }
-.tally strong { font-weight: 800; font-variant-numeric: tabular-nums; }
+.tally strong { font-weight: 700; font-variant-numeric: tabular-nums; }
 .tally-bar { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; }
 .tally-bar span { display: block; height: 100%; background: var(--green); }
 .tally small { color: var(--soft); font-size: .95rem; }
@@ -142,7 +140,7 @@ p + p { margin-top: 1em; }
 
 .promises { list-style: none; margin-top: 1.5rem; display: grid; gap: 1rem; max-width: 46rem; }
 .promises li { padding-left: 1.75rem; position: relative; }
-.promises li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.promises li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
 .promises strong { color: var(--ink); }
 .promises li { color: var(--soft); }
 
@@ -167,7 +165,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .day:first-child { border-top: 0; }
   .day-name { grid-column: 1; grid-row: 1; }
   .time { grid-column: 1; grid-row: 2; margin: 0; }
-  .was { grid-column: 2; grid-row: 1; justify-self: start; line-height: 1.5; }
+  .was { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; }
   .now { grid-column: 2; grid-row: 2; margin-top: .1rem; font-size: 1.3rem; }
 }
 @media (max-width: 600px) {
