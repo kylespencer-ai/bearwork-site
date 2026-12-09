@@ -188,6 +188,16 @@ code { font-size: .9em; background: #fff; border: 1px solid var(--rule); border-
 .say { font-family: var(--hand), cursive; font-size: 1.5rem; color: var(--green); margin: .5rem 0 .75rem; }
 .done p { color: var(--soft); }
 
+/* ---------- Coffee: confident, quiet ---------- */
+.coffee { margin-top: 2rem; padding-top: 1.5rem; border-top: 1.5px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.coffee p { margin: 0; flex: 1 1 22rem; }
+.btn-quiet {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 1rem;
+  color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: .65rem 1.2rem;
+}
+.btn-quiet:hover { background: var(--ink); color: #fff; }
+.coffee-line { margin-top: 1.5rem; font-size: 1rem; }
+
 /* ---------- Small screens: the week becomes a list of days ---------- */
 @media (max-width: 860px) {
   .week { grid-template-columns: 1fr; }
