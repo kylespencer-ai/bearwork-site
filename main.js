@@ -9,7 +9,7 @@ const COUNTER = {
   minutesPerDay: 480, // one 8-hour working day
   tools: [
     {
-      name: 'Inbox sort',
+      name: 'School Email Triage',
       downloads: 0,         // update as downloads come in
       minutesSaved: 15,     // per working day, for someone who keeps using it
       workingDays: 230,     // one year of use per download
@@ -26,40 +26,43 @@ function daysReturned(c) {
 }
 
 const fmt = n => n.toLocaleString('en-GB');
-const total = daysReturned(COUNTER);
-const numEl = document.getElementById('days-returned');
-const bar = document.getElementById('bar');
-const fill = document.getElementById('bar-fill');
 
-bar.setAttribute('aria-valuenow', total);
-// keep a sliver visible so the bar reads as a bar even at the start
-fill.style.width = Math.max((total / COUNTER.goal) * 100, 0.6) + '%';
+// Counter and assumptions: homepage only
+if (document.getElementById('days-returned')) {
+  const total = daysReturned(COUNTER);
+  const numEl = document.getElementById('days-returned');
+  const bar = document.getElementById('bar');
+  const fill = document.getElementById('bar-fill');
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (total === 0 || reduceMotion) {
-  numEl.textContent = fmt(total);
-} else {
-  const start = performance.now();
-  const step = now => {
-    const p = Math.min((now - start) / 1400, 1);
-    numEl.textContent = fmt(Math.round(total * (1 - Math.pow(1 - p, 3))));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+  bar.setAttribute('aria-valuenow', total);
+  // keep a sliver visible so the bar reads as a bar even at the start
+  fill.style.width = Math.max((total / COUNTER.goal) * 100, 0.6) + '%';
 
-// Spell out the assumptions in "How we count"
-const list = document.getElementById('assumptions');
-COUNTER.tools.forEach(t => {
-  const perDownload = (t.minutesSaved * t.workingDays * t.stillUsing) / COUNTER.minutesPerDay;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (total === 0 || reduceMotion) {
+    numEl.textContent = fmt(total);
+  } else {
+    const start = performance.now();
+    const step = now => {
+      const p = Math.min((now - start) / 1400, 1);
+      numEl.textContent = fmt(Math.round(total * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Spell out the assumptions in "How we count"
+  const list = document.getElementById('assumptions');
+  COUNTER.tools.forEach(t => {
+    const perDownload = (t.minutesSaved * t.workingDays * t.stillUsing) / COUNTER.minutesPerDay;
+    list.insertAdjacentHTML('beforeend', `
+      <li><strong>${t.name}:</strong> ${t.minutesSaved} minutes a working day, for ${t.workingDays} working days (one year),
+      and we assume only ${Math.round(t.stillUsing * 100)}% of people keep using it.
+      That's about ${perDownload.toFixed(1)} days per download. Downloads so far: ${fmt(t.downloads)}.</li>`);
+  });
   list.insertAdjacentHTML('beforeend', `
-    <li><strong>${t.name}:</strong> ${t.minutesSaved} minutes a working day, for ${t.workingDays} working days (one year),
-    and we assume only ${Math.round(t.stillUsing * 100)}% of people keep using it.
-    That's about ${perDownload.toFixed(1)} days per download. Downloads so far: ${fmt(t.downloads)}.</li>`);
-});
-list.insertAdjacentHTML('beforeend', `
-  <li><strong>Business work:</strong> days saved by client automations, measured with each client. So far: ${fmt(COUNTER.businessDays)}.</li>`);
-
+    <li><strong>Business work:</strong> days saved by client automations, measured with each client. So far: ${fmt(COUNTER.businessDays)}.</li>`);
+}
 
 // Gentler scrolling for in-page links. The browser's built-in smooth
 // scroll can't be slowed down, and moving the page frame by frame in

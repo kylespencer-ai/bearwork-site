@@ -155,6 +155,39 @@ p + p { margin-top: 1em; }
 footer { border-top: 1.5px solid var(--rule); padding-block: 2rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; color: var(--soft); font-size: 1rem; }
 
+/* ---------- Guide pages ---------- */
+.crumb { margin-bottom: 1rem; font-size: 1rem; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: .5rem; }
+.facts li { color: var(--soft); font-size: 1rem; max-width: 18rem; }
+.facts strong { display: block; color: var(--ink); font-size: 1.1rem; }
+.note { margin-top: 1.5rem; color: var(--soft); font-size: 1rem; }
+.ticks { list-style: none; display: grid; gap: .6rem; margin: 1rem 0; max-width: 46rem; }
+.ticks li { padding-left: 1.75rem; position: relative; color: var(--soft); }
+.ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.ticks strong { color: var(--ink); }
+.tips-head { margin-top: 2rem; }
+.steps { list-style: none; counter-reset: step; max-width: 46rem; margin-top: 1rem; }
+.steps > li { counter-increment: step; position: relative; padding: 0 0 2.75rem 3.5rem; border-left: 1.5px solid var(--rule); margin-left: 1.15rem; }
+.steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.steps > li::before {
+  content: counter(step); position: absolute; left: -1.2rem; top: -.2rem;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ink); color: #fff; font-weight: 700;
+}
+.steps h3 { margin-bottom: .5rem; }
+.steps p { color: var(--soft); }
+.steps .btn { margin: 1rem 0 .25rem; }
+.steps ul, .steps details ol { margin: .75rem 0 0 1.2rem; color: var(--soft); }
+.steps ul li + li, .steps details li + li { margin-top: .4rem; }
+.small { font-size: 1rem; margin-top: .75rem; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; color: var(--green); font-weight: 600; }
+code { font-size: .9em; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: .05em .35em; }
+.stuck { margin-top: 1rem; padding: .85rem 1.1rem; background: #fff; border: 1.5px solid var(--rule); border-left: 4px solid var(--red); border-radius: 6px; font-size: 1rem; }
+.stuck strong { color: var(--ink); }
+.say { font-family: var(--hand), cursive; font-size: 1.5rem; color: var(--green); margin: .5rem 0 .75rem; }
+.done p { color: var(--soft); }
+
 /* ---------- Small screens: the week becomes a list of days ---------- */
 @media (max-width: 860px) {
   .week { grid-template-columns: 1fr; }

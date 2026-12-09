@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set up School Email Triage on your iPhone | Bearwork</title>
+  <meta name="description" content="A free tool that turns school emails into iPhone calendar events and reminders, without duplicates. Step-by-step setup guide, no tech skills needed." />
+  <meta property="og:title" content="School Email Triage: school emails into your iPhone calendar" />
+  <meta property="og:description" content="Free. Turns school emails into calendar events and reminders on your iPhone, without duplicates." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2322304A'/><path d='M8 17h16' stroke='%23D83A2C' stroke-width='3' stroke-linecap='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../home.css" />
+</head>
+<body>
+
+  <header class="wrap top">
+    <a class="logo" href="../index.html">bearwork</a>
+    <nav aria-label="Main">
+      <a href="../index.html#tools">Free tools</a>
+      <a href="mailto:hello@bearwork.co.uk?subject=Help%20with%20School%20Email%20Triage">Ask for help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#tools">Free tools</a></p>
+        <h1>School emails, straight into your iPhone calendar.</h1>
+        <p class="hero-lede">School Email Triage reads a school email, works out which child it's about, and adds the dates and reminders to your iPhone. It checks first, so nothing gets added twice. It's free and runs inside Claude, an AI assistant.</p>
+        <ul class="facts">
+          <li><strong>Made for iPhone</strong> It uses your iPhone's Calendar and Reminders apps.</li>
+          <li><strong>About 15 minutes</strong> to set up, once.</li>
+          <li><strong>Free</strong> No sign-up with Bearwork.</li>
+        </ul>
+        <p class="note">Not on iPhone? If you use Google Calendar you can connect it in Claude instead, but this guide is written for iPhone.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>What it does</h2>
+        <p>You share a school email with Claude, or let Claude read your inbox. Claude then:</p>
+        <ul class="ticks">
+          <li>works out which child it's about</li>
+          <li>decides whether you need to do something, go to something, or just know about it</li>
+          <li>adds calendar events and reminders, checking first that they don't already exist, including ones you've already ticked off</li>
+          <li>flags anything odd, like a date that looks wrong or a missing attachment</li>
+        </ul>
+        <p>It never pays, submits forms or sends emails for you. When something needs paying or signing, you get a reminder to do it yourself.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>What you'll need</h2>
+        <ul class="ticks">
+          <li><strong>A Claude account.</strong> The free plan works if you paste emails in.</li>
+          <li><strong>The Claude app on your iPhone</strong>, from the App Store.</li>
+          <li><strong>A computer for steps 1 to 3</strong> is easiest. Everything after that happens on your iPhone.</li>
+          <li><strong>Optional:</strong> a Gmail account, if you'd like Claude to find school emails for you.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Set it up</h2>
+        <ol class="steps">
+          <li>
+            <h3>Download the tool</h3>
+            <p>It's one small file. Don't open or unzip it; Claude wants it exactly as it downloads.</p>
+            <a class="btn" href="../downloads/school-email-triage.zip" download>Download School Email Triage</a>
+            <p class="small">Claude will ask for your children's names, year groups and schools the first time you use it, so there's nothing to fill in now.</p>
+            <details>
+              <summary>Prefer to fill your details in first?</summary>
+              <ol>
+                <li>Unzip the file and open <code>school-email-triage/SKILL.md</code> in any text editor.</li>
+                <li>Fill in the Family setup section: each child's name, year group, school and the calendar to use, plus your reminders list name. You can add the school's email addresses too.</li>
+                <li>Save it, then zip the <code>school-email-triage</code> folder again. The zip must contain the folder, not just the file inside it.</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <h3>Turn on code execution in Claude</h3>
+            <p>Go to <strong>claude.ai</strong> and sign in. Open <strong>Settings</strong>, then <strong>Capabilities</strong>, and switch on <strong>Code execution and file creation</strong>. In newer versions it's called <strong>Create and edit files</strong>.</p>
+          </li>
+          <li>
+            <h3>Add the tool to Claude</h3>
+            <p>Go to <strong>Customize</strong>, then <strong>Skills</strong>. Click <strong>+</strong>, then <strong>Create skill</strong>, then <strong>Upload a skill</strong>, and choose the file you downloaded.</p>
+            <p>It appears in your skills list. Check that it's switched on.</p>
+            <p class="stuck"><strong>Upload not working?</strong> Make sure you're uploading the file exactly as it downloaded, still zipped. If you filled in your details, check the zip contains the <code>school-email-triage</code> folder, not just the file.</p>
+          </li>
+          <li>
+            <h3>Get your iPhone ready</h3>
+            <p>This bit is optional, but it makes things much clearer.</p>
+            <ul>
+              <li>In the <strong>Calendar</strong> app, add a calendar for each child.</li>
+              <li>In the <strong>Reminders</strong> app, add a list called something like <strong>School Stuff</strong>.</li>
+              <li>Open the <strong>Claude</strong> app and sign in. When it asks to use Calendar and Reminders, tap <strong>Allow</strong>.</li>
+            </ul>
+            <p class="stuck"><strong>Said no by mistake?</strong> Open your iPhone's Settings app, find Claude, and allow Calendars and Reminders there.</p>
+          </li>
+          <li>
+            <h3>Try it with one email</h3>
+            <p>In the Mail app, open a school email, tap <strong>Share</strong> and choose <strong>Claude</strong>. Or copy the email and paste it into a new chat. Then say:</p>
+            <p class="say">"Process this school email"</p>
+            <p>The first time, Claude asks about your children. After that, it tells you what it added, what it skipped because it was already there, and anything it wasn't sure about.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Once it's working</h2>
+        <ul class="ticks">
+          <li><strong>Several at once:</strong> "Process my school emails since last week."</li>
+          <li><strong>On a schedule:</strong> "Every Wednesday and Saturday morning, process my school emails and give me a summary."</li>
+          <li><strong>Hands-off, with Gmail:</strong> connect Gmail in Claude under <strong>Settings</strong>, then <strong>Connectors</strong>. Claude can then find school emails itself, label them once they're done and give you a summary. If school emails go to iCloud, Outlook or a school portal, set that inbox to forward them to Gmail first.</li>
+        </ul>
+        <h3 class="tips-head">Tips</h3>
+        <ul class="ticks">
+          <li>For the first few runs, check what it added. It tells you every assumption it made.</li>
+          <li>If it puts something on the wrong child, say so in the chat. It corrects it, and you can update your details.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Is it safe?</h2>
+        <p>The tool is plain-text instructions for Claude, with no code and no outside services. Your emails stay between you and Claude, and nothing comes to Bearwork. It never sends, pays, submits or deletes anything without you asking.</p>
+        <p>You can switch the tool off in Claude's skills list at any time.</p>
+      </div>
+    </section>
+
+    <section class="section done">
+      <div class="wrap">
+        <h2>That's it. Now go and spend the time.</h2>
+        <p>Something not working, or a step that lost you? <a href="mailto:hello@bearwork.co.uk?subject=Help%20with%20School%20Email%20Triage">Email me</a>. I'll help, and fix the guide for the next person.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Bearwork</span>
+      <a href="mailto:hello@bearwork.co.uk">hello@bearwork.co.uk</a>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>
