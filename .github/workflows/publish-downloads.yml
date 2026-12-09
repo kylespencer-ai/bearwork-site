@@ -1,0 +1,41 @@
+name: Publish downloads
+
+# Publishes every file in downloads/ as a GitHub release whenever one of
+# them changes on main. GitHub counts each download of a release file, and
+# the homepage counter reads those counts. The site's download buttons
+# point at the latest release, so updating a tool is just: replace its
+# zip in downloads/ and merge.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "downloads/**"
+      - ".github/workflows/publish-downloads.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release with the download files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          files=(downloads/*)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No files in downloads/, nothing to publish."
+            exit 0
+          fi
+          tag="downloads-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" "${files[@]}" \
+            --title "Downloads $(date -u +%Y-%m-%d)" \
+            --notes "Free Bearwork tools, published from downloads/ at ${GITHUB_SHA::7}." \
+            --latest

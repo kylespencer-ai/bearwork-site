@@ -1,22 +1,28 @@
 // ============================================================
 //  BEARWORK: the one million days counter
-//  Update DOWNLOADS (and the assumptions) by hand; the page
-//  works out the rest and explains it in "How we count".
+//  Downloads are counted automatically: each tool's file is
+//  published as a GitHub release (see .github/workflows/
+//  publish-downloads.yml), GitHub counts every download, and
+//  this script reads those counts when the homepage loads.
+//  Business days are still updated by hand.
 // ============================================================
+
+const REPO = 'kylespencer-ai/bearwork-site';
 
 const COUNTER = {
   goal: 1000000,
-  minutesPerDay: 480, // one 8-hour working day
+  minutesPerDay: 480,       // one 8-hour working day
   tools: [
     {
       name: 'School Email Triage',
-      downloads: 0,         // update as downloads come in
+      asset: 'school-email-triage.zip', // file name in the GitHub releases
+      downloads: 0,         // filled in from GitHub; stays 0 if GitHub can't be reached
       minutesSaved: 15,     // per working day, for someone who keeps using it
       workingDays: 230,     // one year of use per download
       stillUsing: 0.5,      // assume only half keep using it
     },
   ],
-  businessDays: 0,          // days returned through business work
+  businessDays: 0,          // days returned through business work (update by hand)
 };
 
 function daysReturned(c) {
@@ -27,32 +33,47 @@ function daysReturned(c) {
 
 const fmt = n => n.toLocaleString('en-GB');
 
-// Counter and assumptions: homepage only
-if (document.getElementById('days-returned')) {
+// Total downloads per file name, across every release. Cached for ten
+// minutes per visit so browsing around the site doesn't ask GitHub again.
+async function fetchDownloads() {
+  const key = 'bw-downloads';
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.counts;
+  } catch (_) { /* ignore */ }
+
+  const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`,
+    { headers: { Accept: 'application/vnd.github+json' } });
+  if (!res.ok) throw new Error('GitHub said ' + res.status);
+  const counts = {};
+  for (const release of await res.json()) {
+    for (const a of release.assets || []) counts[a.name] = (counts[a.name] || 0) + a.download_count;
+  }
+  try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), counts })); } catch (_) { /* ignore */ }
+  return counts;
+}
+
+function renderCounter(animate) {
   const total = daysReturned(COUNTER);
   const numEl = document.getElementById('days-returned');
-  const bar = document.getElementById('bar');
-  const fill = document.getElementById('bar-fill');
-
-  bar.setAttribute('aria-valuenow', total);
+  document.getElementById('bar').setAttribute('aria-valuenow', total);
   // keep a sliver visible so the bar reads as a bar even at the start
-  fill.style.width = Math.max((total / COUNTER.goal) * 100, 0.6) + '%';
+  document.getElementById('bar-fill').style.width = Math.max((total / COUNTER.goal) * 100, 0.6) + '%';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (total === 0 || reduceMotion) {
-    numEl.textContent = fmt(total);
-  } else {
-    const start = performance.now();
-    const step = now => {
-      const p = Math.min((now - start) / 1400, 1);
-      numEl.textContent = fmt(Math.round(total * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
+  if (!animate || total === 0 || reduceMotion) { numEl.textContent = fmt(total); return; }
+  const start = performance.now();
+  const step = now => {
+    const p = Math.min((now - start) / 1400, 1);
+    numEl.textContent = fmt(Math.round(total * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
-  // Spell out the assumptions in "How we count"
+function renderAssumptions() {
   const list = document.getElementById('assumptions');
+  list.innerHTML = '';
   COUNTER.tools.forEach(t => {
     const perDownload = (t.minutesSaved * t.workingDays * t.stillUsing) / COUNTER.minutesPerDay;
     list.insertAdjacentHTML('beforeend', `
@@ -62,6 +83,19 @@ if (document.getElementById('days-returned')) {
   });
   list.insertAdjacentHTML('beforeend', `
     <li><strong>Business work:</strong> days saved by client automations, measured with each client. So far: ${fmt(COUNTER.businessDays)}.</li>`);
+}
+
+// Counter and assumptions: homepage only
+if (document.getElementById('days-returned')) {
+  renderCounter(false);
+  renderAssumptions();
+  fetchDownloads()
+    .then(counts => {
+      COUNTER.tools.forEach(t => { if (t.asset in counts) t.downloads = counts[t.asset]; });
+      renderCounter(true);
+      renderAssumptions();
+    })
+    .catch(() => { /* GitHub unreachable: keep the numbers already shown */ });
 }
 
 // Gentler scrolling for in-page links. The browser's built-in smooth
