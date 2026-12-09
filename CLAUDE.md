@@ -40,6 +40,13 @@ Coffee links (https://buymeacoffee.com/bearwork) stay quiet and confident, never
   plus honest `minutesSaved`, `workingDays` and `stillUsing` assumptions. Point its download
   button at `https://github.com/kylespencer-ai/bearwork-site/releases/latest/download/<file>`.
 
+## Analytics
+Umami Cloud (free plan, no API access), cookieless. The script tag with the website ID is in
+the `<head>` of every page; add it to any new page. Clicks are tracked with
+`data-umami-event` attributes on the Download, Set it up, Buy me a coffee (with
+`data-umami-event-place`), Tool idea and Business enquiry links. Give new tools' buttons
+the same events with `data-umami-event-tool`. The footer says visits are counted anonymously.
+
 ## The counter
 Downloads come from the GitHub releases API, summed across all releases by file name.
 `businessDays` in `main.js` is set by hand. "How we count" on the homepage must always
